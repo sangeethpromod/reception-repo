@@ -1,53 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #fdf7f0;
-  --cream-deep: #f6ecdd;
-  --forest: #0f4a2b;
-  --gold: #c58a1f;
-  --sage: #8a9a6b;
+  --ivory: #faf7ef;
+  --forest: #0f4a24;
+  --gold: #c8870f;
+  --sage: #a9b58c;
 }
 
 @theme inline {
-  --color-cream: var(--cream);
-  --color-cream-deep: var(--cream-deep);
+  --color-ivory: var(--ivory);
   --color-forest: var(--forest);
   --color-gold: var(--gold);
   --color-sage: var(--sage);
-  --font-serif: var(--font-serif);
-  --font-script: var(--font-script);
-}
-
-html {
-  scroll-behavior: smooth;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
 body {
-  background: var(--cream);
+  background: var(--ivory);
   color: var(--forest);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-eb-garamond), Georgia, serif;
+  overflow-x: hidden;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
+/* Soft depth between paper layers (static, never animated). */
+.paper-shadow {
+  filter: drop-shadow(0 6px 10px rgb(15 74 36 / 0.28));
+}
+
+@keyframes hint {
+  0%,
+  100% {
     transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
   }
 }
 
-.rise {
-  animation: rise 0.9s ease-out both;
+.hint {
+  animation: hint 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .hint {
     animation: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }

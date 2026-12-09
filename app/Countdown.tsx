@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-// Reception: February 2, 2027, 11:30 AM IST
 const TARGET = new Date("2027-02-02T11:30:00+05:30").getTime();
 
 function parts(ms: number) {
@@ -19,26 +18,28 @@ export default function Countdown() {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, []);
+
+  // Hidden once the reception time has passed.
+  if (now !== null && now >= TARGET) return null;
 
   const items = parts(now === null ? 0 : TARGET - now);
 
   return (
-    <div className="grid grid-cols-4 gap-3 sm:gap-6" aria-label="Countdown to the reception">
+    <div className="grid grid-cols-4 gap-1" role="timer" aria-label="Time until the reception">
       {items.map((i) => (
-        <div
-          key={i.label}
-          className="rounded-xl border border-gold/40 bg-cream px-2 py-4 text-center"
-        >
-          <div className="text-3xl font-semibold tabular-nums sm:text-5xl">
+        <div key={i.label} className="border border-gold/60 bg-ivory/80 px-1 py-3 text-center">
+          <div className="text-2xl font-medium tabular-nums">
             {now === null ? "--" : String(i.value).padStart(2, "0")}
           </div>
-          <div className="mt-1 text-xs uppercase tracking-[0.2em] text-gold sm:text-sm">
-            {i.label}
-          </div>
+          <div className="text-[9px] uppercase tracking-[0.06em] text-gold">{i.label}</div>
         </div>
       ))}
     </div>
