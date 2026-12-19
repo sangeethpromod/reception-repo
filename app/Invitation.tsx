@@ -299,7 +299,7 @@ export default function Invitation({ available }: { available: Available }) {
             <h2 data-reveal className="text-2xl font-bold leading-tight">
               Promod K. Balan and Nisha Promod
             </h2>
-            <p data-reveal className="italic">Kantinikkara House, Kumbazha,</p>
+            <p data-reveal className="italic">Kainikkara House, Kumbazha,</p>
             <p data-reveal className="pt-2 text-lg italic">
               request the pleasure of your gracious presence at the
             </p>

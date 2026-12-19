@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Great_Vibes } from "next/font/google";
+import localFont from "next/font/local";
+import { Great_Vibes } from "next/font/google";
 import "./globals.css";
 
-const garamond = EB_Garamond({
-  variable: "--font-eb-garamond",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
+const cmu = localFont({
+  src: [
+    { path: "./fonts/cmu.serif-roman.ttf", weight: "400" },
+    { path: "./fonts/cmu-serif-700-roman.woff2", weight: "700" },
+  ],
+  variable: "--font-cmu",
 });
 
 const vibes = Great_Vibes({
@@ -41,15 +42,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAF7EF",
+  themeColor: "#F9F6ED",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${garamond.variable} ${vibes.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+    <html lang="en" className={`${cmu.variable} ${vibes.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }

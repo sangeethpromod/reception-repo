@@ -1,51 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --ivory: #faf7ef;
-  --forest: #0f4a24;
-  --gold: #c8870f;
-  --sage: #a9b58c;
-}
-
 @theme inline {
-  --color-ivory: var(--ivory);
-  --color-forest: var(--forest);
-  --color-gold: var(--gold);
-  --color-sage: var(--sage);
-  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --color-ivory: #f9f6ed;
+  --color-forest: #193e2c;
+  --color-gold: #baa06a;
+  --color-muted: #666a56;
+  --color-sage: #87946b;
+  --font-serif: var(--font-cmu), Georgia, serif;
   --font-script: var(--font-great-vibes), cursive;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--ivory);
-  color: var(--forest);
-  font-family: var(--font-eb-garamond), Georgia, serif;
-  overflow-x: hidden;
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
 }
 
-/* Soft depth between paper layers (static, never animated). */
-.paper-shadow {
-  filter: drop-shadow(0 6px 10px rgb(15 74 36 / 0.28));
+/* Paper grain, laid over the ivory sheet at 4%. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@keyframes hint {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.5;
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+@utility link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  cursor: pointer;
+}
+
+/* Leaves are painted into the paper: multiplied, with their outer edges faded away. */
+.leaves {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  opacity: 0.75;
+  animation: settle 1.6s ease-out backwards;
+}
+/* Two masks intersected: one fades the free edges, one the edge where the art was cropped. */
+.leaves-top {
+  mask-image:
+    radial-gradient(ellipse 100% 100% at 100% 0%, #000 45%, transparent 92%),
+    linear-gradient(to bottom, transparent, #000 30%);
+  mask-composite: intersect;
+}
+.leaves-bottom {
+  mask-image:
+    radial-gradient(ellipse 100% 100% at 0% 100%, #000 45%, transparent 92%),
+    linear-gradient(to top, transparent, #000 14%);
+  mask-composite: intersect;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
   }
-  50% {
-    transform: translateY(8px);
-    opacity: 1;
-  }
-}
-
-.hint {
-  animation: hint 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hint {
+  html {
+    scroll-behavior: auto;
+  }
+  .leaves {
     animation: none;
   }
 }

@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kainikkara//Reception//EN
+BEGIN:VEVENT
+UID:reception-20270202@sangeeth-silpa
+DTSTAMP:20261219T000000Z
+DTSTART:20270202T060000Z
+DTEND:20270202T083000Z
+SUMMARY:Wedding Reception: Sangeeth & Silpa
+LOCATION:Anjali Auditorium\, Omaloor\, Pathanamthitta\, Kerala
+END:VEVENT
+END:VCALENDAR
