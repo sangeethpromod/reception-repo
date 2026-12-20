@@ -1,141 +1,98 @@
-import Image from "next/image";
-import VenueActions from "./VenueActions";
+import { Article } from "@/components/invite/Article";
+import { Index } from "@/components/invite/Index";
+import { Monogram } from "@/components/invite/Monogram";
+import { Reply } from "@/components/invite/Reply";
+import { Venue } from "@/components/invite/Venue";
 
-const ADDRESS = "Anjali Auditorium, Omaloor, Pathanamthitta, Kerala";
-const QUERY = encodeURIComponent(ADDRESS);
-const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${QUERY}`;
-const MAP_EMBED_URL = `https://maps.google.com/maps?q=${QUERY}&z=14&output=embed`;
-
-const couple = "font-script whitespace-nowrap leading-[1.15] text-[clamp(48px,11vw,64px)] md:text-[clamp(48px,7vw,100px)]";
-const parents = "text-xl font-bold leading-snug sm:text-2xl";
-const label = "text-base uppercase tracking-[0.25em] text-gold";
+const names = "text-[clamp(2.75rem,11vw,5.75rem)] uppercase leading-none tracking-[0.16em]";
 
 export default function Home() {
   return (
-    <>
-      <header className="px-6 py-3">
-        <nav aria-label="Sections" className="flex justify-center gap-10 text-base">
-          <a href="#invitation" className="py-2">
-            Invitation
-          </a>
-          <a href="#venue" className="py-2">
-            Venue
-          </a>
-        </nav>
+    <main className="mx-auto max-w-[920px] px-6 sm:px-10">
+      <header className="flex flex-wrap items-baseline justify-between gap-x-6 border-b border-rule py-4 text-base">
+        <p>Sangeeth &amp; Silpa</p>
+        <p className="text-muted">2 February 2027</p>
       </header>
+      <Index />
 
-      <main>
-        {/* One composition: who invites, whose reception, when and where. */}
-        <section id="invitation" className="relative overflow-hidden px-6 pb-16 pt-2 text-center">
-          <Image
-            src="/art/leaves-top.webp"
-            alt=""
-            width={788}
-            height={900}
-            loading="eager"
-            className="leaves leaves-top top-0 right-0 h-auto w-28 sm:w-52 lg:w-72"
-          />
-          <Image
-            src="/art/leaves-bottom.webp"
-            alt=""
-            width={520}
-            height={1182}
-            className="leaves leaves-bottom bottom-0 left-0 h-auto w-16 sm:w-32 lg:w-44"
-          />
-
-          <div className="relative mx-auto max-w-[1120px]">
-            <Image
-              src="/art/portrait.webp"
-              alt="Portrait from the invitation card"
-              width={480}
-              height={450}
-              loading="eager"
-              className="mx-auto h-auto w-24 mix-blend-multiply sm:w-28"
-            />
-
-            <p className="mx-auto mt-3 max-w-xs text-balance text-muted sm:max-w-none">
-              With the blessings of the Almighty and our beloved elders,
-            </p>
-            <p className={`${parents} mt-2`}>
-              <span className="inline-block">Promod K. Balan</span> <span className="inline-block">&amp; Nisha Promod</span>
-            </p>
-            <p className="text-muted">Kainikkara House, Kumbazha</p>
-            <p className="mx-auto mt-4 max-w-xl text-balance">
-              Request the pleasure of your gracious presence at the <strong>wedding reception</strong> of their
-              beloved son
-            </p>
-
-            <h1 className="mt-2 flex flex-col items-center font-normal md:flex-row md:items-baseline md:justify-center md:gap-8">
-              <span className={couple}>Sangeeth Promod</span>
-              <span className="text-lg text-muted">with</span>
-              <span className={couple}>Silpa</span>
-            </h1>
-
-            <p className="mt-1 text-muted">Daughter of</p>
-            <p className={parents}>
-              <span className="inline-block">Sasikumar T. T.</span>{" "}
-              <span className="inline-block">&amp; Deepa Sasikumar</span>
-            </p>
-            <p className="text-muted">Thompil House, Omaloor</p>
-
-            <div className="mx-auto mt-6 grid max-w-2xl border-t border-gold/60 pt-5 sm:grid-cols-2 sm:divide-x sm:divide-gold/60">
-              <p className="sm:px-6">
-                <time dateTime="2027-02-02T11:30:00+05:30">
-                  <span className="block text-2xl font-bold">Tuesday, 02.02.2027</span>
-                  11:30&nbsp;AM &ndash; 2:00&nbsp;PM
-                </time>
-              </p>
-              <p className="mt-4 sm:mt-0 sm:px-6">
-                <span className="block text-2xl font-bold">Anjali Auditorium</span>
-                Omaloor, Pathanamthitta
-              </p>
-            </div>
-            <a href="#venue" className="link mt-3">
-              Discover the venue
-            </a>
-          </div>
-        </section>
-
-        <section id="venue" className="bg-forest px-6 py-16 text-center text-ivory sm:py-20">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="text-3xl font-bold leading-tight sm:text-5xl">
-              <span className="inline-block">Tuesday,</span> <span className="inline-block">2 February 2027</span>
-            </h2>
-            <p className="mt-2 text-xl">Join us in celebration.</p>
-
-            <dl className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div>
-                <dt className={label}>Time</dt>
-                <dd className="mt-2">
-                  <span className="block text-2xl">11:30 AM</span>
-                  Until 2:00 PM
-                </dd>
-              </div>
-              <div>
-                <dt className={label}>Venue</dt>
-                <dd className="mt-2">
-                  <span className="block text-2xl">Anjali Auditorium</span>
-                  Omaloor, Pathanamthitta
-                </dd>
-              </div>
-            </dl>
-
-            <VenueActions address={ADDRESS} directionsUrl={DIRECTIONS_URL} mapUrl={MAP_EMBED_URL} />
-          </div>
-        </section>
-      </main>
-
-      <footer className="px-6 py-16 text-center sm:py-20">
-        <p className="mx-auto max-w-lg text-balance text-xl">
-          The marriage will be solemnized at Guruvayoor Temple on January&nbsp;31,&nbsp;2027.
+      {/* Article I */}
+      <section id="invitation" aria-label="Article I: The Invitation" className="scroll-mt-14 py-10 sm:py-16">
+        <p className="max-w-sm text-base">
+          With the blessings of the Almighty
+          <br />
+          and our beloved elders
         </p>
-        <p className="mx-auto mt-4 max-w-lg text-balance text-xl">
-          Your presence and blessings will make our celebration complete.
+        <p className="medium mt-8 text-2xl leading-snug">
+          <span className="inline-block">Promod K. Balan</span> <span className="inline-block">&amp; Nisha Promod</span>
         </p>
-        <p className="mt-10 text-muted">With love and warm regards,</p>
-        <p className="font-script text-5xl leading-snug">Sarayu Promod</p>
-        <p className="mt-2 text-muted">Kainikkara House, Kumbazha</p>
+        <p className="text-muted">Kainikkara House, Kumbazha</p>
+        <p className="mt-4 max-w-md">
+          request the pleasure of your gracious presence at the wedding reception of their beloved son
+        </p>
+
+        <h1 className="mt-10 font-normal sm:mt-14">
+          <span className={`letterpress block w-fit ${names}`}>Sangeeth</span>
+          <span className="my-1 block font-script text-6xl leading-none sm:text-7xl">&amp;</span>
+          <span className={`letterpress block w-fit ${names}`}>Silpa</span>
+        </h1>
+
+        <p className="mt-6 text-muted">Daughter of</p>
+        <p className="medium text-2xl leading-snug">
+          <span className="inline-block">Sasikumar T. T.</span> <span className="inline-block">&amp; Deepa Sasikumar</span>
+        </p>
+        <p className="text-muted">Thompil House, Omaloor</p>
+
+        <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <a className="link order-2 self-start sm:order-1 sm:self-auto" href="#day">
+            The reception details ↓
+          </a>
+          <div className="order-1 self-end border-l border-ink pl-6 sm:order-2">
+            <p>Tuesday</p>
+            <p className="text-4xl sm:text-5xl">
+              <time dateTime="2027-02-02">02.02.2027</time>
+            </p>
+            <p className="text-muted">Omaloor, Pathanamthitta</p>
+          </div>
+        </div>
+      </section>
+
+      <Article id="day" numeral="II" title="The Reception">
+        <div className="grid grid-cols-[7rem_1fr] gap-x-4 border-t border-rule py-7 sm:grid-cols-[11rem_1fr] sm:gap-x-6">
+          <div>
+            <p className="medium text-3xl leading-tight sm:text-4xl">11:30</p>
+            <p className="whitespace-nowrap text-base text-muted">Until 2:00 PM</p>
+          </div>
+          <div>
+            <h3 className="medium text-2xl leading-tight">The Wedding Reception</h3>
+            <p>Anjali Auditorium, Omaloor</p>
+            <p className="mt-2 text-muted">Your presence and blessings will make our celebration complete.</p>
+          </div>
+        </div>
+        <p className="mb-6 text-muted">
+          The marriage will be solemnised at Guruvayoor Temple on 31 January 2027.
+        </p>
+        <a className="link" href="/reception.ics" download>
+          Add the reception to your calendar
+        </a>
+      </Article>
+
+      <Article id="venue" numeral="III" title="Where we shall meet">
+        <Venue />
+      </Article>
+
+      <Article id="reply" numeral="IV" title="The favour of a reply">
+        <p className="-mt-6 mb-10 text-muted">Kindly let us know if you will be joining us at the reception.</p>
+        <div className="card max-w-xl p-6 sm:p-10">
+          <Reply />
+        </div>
+      </Article>
+
+      <footer className="flex flex-col items-center border-t border-rule py-16 text-center">
+        <Monogram className="text-5xl" />
+        <p className="mt-6">With love and warm regards,</p>
+        <p className="font-script text-5xl leading-tight">Sarayu Promod</p>
+        <p className="mt-4 text-base text-muted">Kainikkara House, Kumbazha</p>
       </footer>
-    </>
+    </main>
   );
 }

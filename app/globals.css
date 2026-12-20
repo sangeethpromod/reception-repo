@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #f9f6ed;
-  --color-forest: #193e2c;
-  --color-gold: #baa06a;
-  --color-muted: #666a56;
-  --color-sage: #87946b;
+  --color-paper: #f9f8f5;
+  --color-ink: #18271e;
+  --color-muted: #647065;
+  --color-wax: #354c3b;
+  --color-rule: #c9c9be;
   --font-serif: var(--font-cmu), Georgia, serif;
-  --font-script: var(--font-great-vibes), cursive;
+  --font-script: var(--font-hand), cursive;
 }
 
 html {
@@ -15,73 +15,100 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-forest);
+  background: var(--color-paper) url("/paper.webp") repeat;
+  background-size: 300px;
+  color: var(--color-ink);
   font-family: var(--font-serif);
   font-size: 1.125rem;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
-/* Paper grain, laid over the ivory sheet at 4%. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-  opacity: 0.04;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 1px solid var(--color-ink);
   outline-offset: 3px;
 }
 
+/* Hairline at rest; an ink rule draws across on hover */
 @utility link {
   display: inline-block;
-  padding-block: 0.25rem;
-  text-decoration: underline;
-  text-decoration-color: var(--color-gold);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
   cursor: pointer;
-}
-
-/* Leaves are painted into the paper: multiplied, with their outer edges faded away. */
-.leaves {
-  position: absolute;
-  pointer-events: none;
-  user-select: none;
-  mix-blend-mode: multiply;
-  opacity: 0.75;
-  animation: settle 1.6s ease-out backwards;
-}
-/* Two masks intersected: one fades the free edges, one the edge where the art was cropped. */
-.leaves-top {
-  mask-image:
-    radial-gradient(ellipse 100% 100% at 100% 0%, #000 45%, transparent 92%),
-    linear-gradient(to bottom, transparent, #000 30%);
-  mask-composite: intersect;
-}
-.leaves-bottom {
-  mask-image:
-    radial-gradient(ellipse 100% 100% at 0% 100%, #000 45%, transparent 92%),
-    linear-gradient(to top, transparent, #000 14%);
-  mask-composite: intersect;
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
+  padding-block: 0.25rem;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) left bottom / 0 1px no-repeat,
+    linear-gradient(var(--color-rule), var(--color-rule)) left bottom / 100% 1px no-repeat;
+  transition: background-size 0.3s ease;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px, 100% 1px;
   }
+}
+
+/* The same cotton stock as the page, and a lighter one for enclosures */
+@utility paper {
+  background: var(--color-paper) url("/paper.webp") repeat;
+  background-size: 300px;
+}
+@utility card {
+  background: #fdfdfb url("/card.webp") repeat;
+  background-size: 300px;
+  border: 1px solid #dedcd2;
+  box-shadow: 0 1px 2px rgb(40 45 30 / 0.07), 0 10px 26px -14px rgb(40 45 30 / 0.25);
+}
+
+/* Slightly uneven ink, as letterpress leaves it */
+@utility letterpress {
+  background: var(--color-ink) url("/ink.webp") repeat;
+  background-size: 300px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Page arrival */
+@keyframes ink-in {
+  from { opacity: 0; }
+}
+main {
+  animation: ink-in 0.5s ease-out;
+}
+
+/* Wax seal: pressed down, then released */
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(1.35) rotate(-14deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+.seal {
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 3px rgb(20 30 20 / 0.3));
+}
+.seal-press {
+  animation: stamp 0.55s cubic-bezier(0.3, 0.7, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .leaves {
-    animation: none;
-  }
+  html { scroll-behavior: auto; }
+  .seal-press, main { animation: none; }
+  a { transition: none; }
+}
+
+/* The hand face sets words very tightly */
+.font-script {
+  word-spacing: 0.1em;
+  text-wrap: balance;
+}
+
+/* Heading weight, between CMU's regular and bold */
+@utility medium {
+  -webkit-text-stroke: 0.018em currentColor;
+}
+
+/* Typing fields show focus with a heavier underline, not a box */
+input:is([type="number"], :not([type])):focus-visible {
+  outline: none;
+  box-shadow: 0 1px 0 var(--color-ink);
 }

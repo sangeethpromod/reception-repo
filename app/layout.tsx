@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Great_Vibes } from "next/font/google";
+import { Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 
 const cmu = localFont({
@@ -11,8 +11,8 @@ const cmu = localFont({
   variable: "--font-cmu",
 });
 
-const vibes = Great_Vibes({
-  variable: "--font-great-vibes",
+const script = Mrs_Saint_Delafield({
+  variable: "--font-hand",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F9F6ED",
+  themeColor: "#f9f8f5",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cmu.variable} ${vibes.variable} antialiased`}>
+    <html lang="en" className={`${cmu.variable} ${script.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
